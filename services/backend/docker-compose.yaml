@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@database:5432/${POSTGRES_DB}
+    volumes:
+      # Mount the source so uvicorn --reload picks up changes.
+      - ./app:/code/app
+    depends_on:
+      database:
+        condition: service_healthy

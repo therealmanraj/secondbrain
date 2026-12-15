@@ -1,0 +1,4 @@
+include:
+  - services/database/docker-compose.yaml
+  - services/backend/docker-compose.yaml
+  - services/frontend/docker-compose.yaml
