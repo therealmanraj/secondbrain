@@ -1,0 +1,28 @@
+# Development settings, merged on top of compose.yaml by `docker compose up`:
+# dev build targets, source bind mounts for hot reload, and the database port on the host.
+
+services:
+  database:
+    ports:
+      - "5432:5432"
+
+  migrate:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/code
+
+  backend:
+    build:
+      target: dev
+    volumes:
+      - ./backend:/code
+
+  frontend:
+    build:
+      target: dev
+    volumes:
+      - ./frontend:/app
+      # Keep the container's own node_modules and .next instead of the host's.
+      - /app/node_modules
+      - /app/.next
